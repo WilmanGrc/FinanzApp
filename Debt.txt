@@ -1,0 +1,51 @@
+{
+  "name": "Debt",
+  "type": "object",
+  "properties": {
+    "person_or_entity": {
+      "type": "string",
+      "description": "Persona o entidad a la que se debe"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Monto de la deuda"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha l\u00edmite de pago"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pendiente",
+        "Pagada"
+      ],
+      "default": "Pendiente",
+      "description": "Estado de la deuda"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionales"
+    }
+  },
+  "required": [
+    "person_or_entity",
+    "amount",
+    "due_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

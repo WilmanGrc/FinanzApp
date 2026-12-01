@@ -1,0 +1,56 @@
+{
+  "name": "Income",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha del ingreso"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Monto recibido"
+    },
+    "category": {
+      "type": "string",
+      "description": "Categor\u00eda del ingreso"
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "Nequi",
+        "Efectivo",
+        "Banco",
+        "Otro"
+      ],
+      "description": "Lugar donde qued\u00f3 el dinero"
+    },
+    "custom_location": {
+      "type": "string",
+      "description": "Lugar personalizado si eligi\u00f3 Otro"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas opcionales"
+    }
+  },
+  "required": [
+    "date",
+    "amount",
+    "location"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

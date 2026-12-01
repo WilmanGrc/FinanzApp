@@ -1,0 +1,53 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha del egreso"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Monto gastado"
+    },
+    "category": {
+      "type": "string",
+      "description": "Categor\u00eda del gasto"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n del gasto"
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "Nequi",
+        "Efectivo",
+        "Banco",
+        "Otro"
+      ],
+      "description": "De d\u00f3nde sali\u00f3 el dinero"
+    }
+  },
+  "required": [
+    "date",
+    "amount",
+    "description",
+    "location"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

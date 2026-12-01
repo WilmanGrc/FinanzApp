@@ -1,0 +1,42 @@
+{
+  "name": "CompanyIncome",
+  "type": "object",
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "description": "Nombre de la empresa"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha del pago"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Pago recibido"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionales"
+    }
+  },
+  "required": [
+    "company_name",
+    "date",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

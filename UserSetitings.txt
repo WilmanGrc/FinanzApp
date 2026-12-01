@@ -1,0 +1,66 @@
+{
+  "name": "UserSettings",
+  "type": "object",
+  "properties": {
+    "enterprise_mode": {
+      "type": "boolean",
+      "default": false,
+      "description": "Activar/desactivar modo empresa"
+    },
+    "enterprise_pay_type": {
+      "type": "string",
+      "enum": [
+        "quincenal",
+        "mensual"
+      ],
+      "description": "Tipo de pago de empresa"
+    },
+    "enterprise_pay_days": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "D\u00edas de pago de empresa"
+    },
+    "alarms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Alarmas personalizadas"
+    },
+    "dark_mode": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
